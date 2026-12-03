@@ -16,15 +16,14 @@
   --ink: #292b22;
   --muted: #818174;
   --line: #deded3;
+  --soft: #eeeee8;
   --accent: #697451;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'DM Sans', Arial, sans-serif;
   --mono: 'DM Mono', monospace;
-  --sans: 'DM Sans', sans-serif;
-  --serif: 'Playfair Display', serif;
 }
 
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
@@ -33,6 +32,7 @@ html {
 }
 
 body {
+  margin: 0;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
@@ -44,84 +44,170 @@ a {
   text-decoration: none;
 }
 
-nav {
-  height: 76px;
-  padding: 0 8%;
+.wrap {
+  width: min(900px, calc(100% - 48px));
+  margin: auto;
+}
+
+.nav {
+  height: 78px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   border-bottom: 1px solid var(--line);
 }
 
-.logo {
-  font-size: 14px;
-  font-weight: 600;
+.brand {
+  font-weight: 700;
+  letter-spacing: -.04em;
+  font-size: 17px;
+}
+
+.brand span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.navlinks {
+  display: flex;
+  gap: 24px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.navlinks a:hover,
+.back:hover {
+  color: var(--ink);
 }
 
 .back {
+  display: inline-block;
+  margin: 42px 0 28px;
+  padding: 11px 15px;
+  color: #111;
   font: 11px var(--mono);
-  color: var(--muted);
+  text-decoration: none;
+  background: linear-gradient(
+    110deg,
+    #ff0000,
+    #ff8a00,
+    #e000ff,
+    #bf92ff,
+    #00dfff 100%
+  );
+  background-size: 300% 300%;
+  background-position: 50% 50%;
+  border: 1px solid #171717;
+  box-shadow:
+    3px 3px 0 #ff00a8,
+    -2px -2px 0 #00dfff;
+  animation: boxGlitch 1.2s steps(1, end) infinite;
+  transition: scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-main {
-  max-width: 1050px;
-  margin: auto;
-  padding: 90px 40px 110px;
+.back:hover {
+  scale: 1.1;
+  filter: brightness(1.3);
 }
 
-.eyebrow {
-  font: 10px var(--mono);
-  letter-spacing: 1.5px;
-  color: var(--muted);
+.back:active {
+  scale: 0.96;
+}
+
+.eyebrow,
+.kicker {
+  font: 11px var(--mono);
+  letter-spacing: .08em;
   text-transform: uppercase;
+  color: var(--muted);
 }
 
 .hero {
-  margin-bottom: 75px;
-}
-
-.hero h1 {
-  font: 500 clamp(48px, 8vw, 88px)/1.1 var(--serif);
-  letter-spacing: -2px;
-  margin: 25px 0;
-}
-
-.hero h1 em {
-  color: var(--accent);
-  font-weight: 500;
-}
-
-.hero-description {
-  max-width: 620px;
-  font-size: 16px;
-  line-height: 1.9;
-  color: #696a5e;
-}
-
-.project-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 50px;
-  margin-top: 45px;
-  padding: 25px 0;
-  border-top: 1px solid var(--line);
+  padding: 38px 0 76px;
   border-bottom: 1px solid var(--line);
 }
 
-.meta-item span {
-  display: block;
-  font: 10px var(--mono);
-  color: var(--muted);
-  margin-bottom: 9px;
-  text-transform: uppercase;
-}
-
-.meta-item p {
-  font-size: 13px;
+h1 {
+  max-width: 760px;
+  font-size: clamp(48px, 8vw, 88px);
+  line-height: .99;
+  letter-spacing: -.075em;
+  margin: 24px 0;
   font-weight: 500;
 }
 
-.brand-iew {
+h1 em {
+  font-family: var(--serif);
+  font-weight: 500;
+  margin-left: 0.04em;
+}
+
+.brand-image {
+  width: 100%;
+  margin: 20px 0 40px;
+}
+
+.brand-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.brand-image .preview-caption {
+  margin: 17px 0 0;
+  color: var(--muted);
+  font: 11px var(--mono);
+  text-align: center;
+}
+
+.lead {
+  max-width: 650px;
+  color: #5e6059;
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.tag {
+  background: var(--soft);
+  padding: 7px 10px;
+  font: 10px var(--mono);
+  color: #66685f;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.btn {
+  display: inline-flex;
+  padding: 13px 17px;
+  border: 1px solid var(--ink);
+  font-size: 12px;
+  transition: .2s;
+}
+
+.btn.primary {
+  background: var(--ink);
+  color: white;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.brand-preview {
   min-height: 330px;
   background: #e9e8dc;
   display: flex;
@@ -130,7 +216,7 @@ main {
   align-items: center;
   text-align: center;
   padding: 40px;
-  margin-bottom: 100px;
+  margin: 40px 0 20px;
 }
 
 .brand-preview .marathi {
@@ -153,163 +239,399 @@ main {
   margin-top: 20px;
 }
 
-.section {
-  display: grid;
-  grid-template-columns: 190px 1fr;
-  gap: 35px;
-  padding: 50px 0;
-  border-top: 1px solid var(--line);
-}
-
-.section-label {
-  font: 10px var(--mono);
-  letter-spacing: 1px;
-  color: var(--muted);
-  text-transform: uppercase;
-  padding-top: 7px;
-}
-
-.section-content h2 {
-  font: 500 31px var(--serif);
-  margin-bottom: 20px;
-}
-
-.section-content p {
-  max-width: 650px;
-  color: #696a5e;
-  font-size: 14px;
-  line-height: 1.95;
-  margin-bottom: 15px;
-}
-
-.work-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 28px;
-}
-
-.work-item {
+.preview {
+  margin: 0 0 12px;
   border: 1px solid var(--line);
-  padding: 22px;
-  min-height: 125px;
+  overflow: hidden;
+  background: var(--soft);
 }
 
-.work-number {
-  font: 10px var(--mono);
-  color: var(--accent);
-  margin-bottom: 17px;
+.preview img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.work-item h3 {
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 9px;
+.preview-caption {
+  margin: 48px 0 14px;
+  color: var(--muted);
+  font: 12px var(--mono);
+  text-align: center;
 }
 
-.work-item p {
-  font-size: 12px;
-  line-height: 1.7;
+.actions {
+  display: flex;
+  width: 100%;
+  margin-bottom: 48px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.actions::after {
+  content: "";
+  position: absolute;
+}
+
+.btn {
+  display: inline-flex;
+  width: 55%;
+  justify-content: center;
+  padding: 14px 17px;
+  border: 1px solid var(--ink);
+  font-size: 11px;
+  transition: .2s;
+}
+
+.section {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 28px;
+  align-items: baseline;
+  margin-bottom: 28px;
+}
+
+.section-head h2 {
+  font-size: clamp(27px, 4vw, 38px);
+  letter-spacing: -.055em;
+  font-weight: 500;
   margin: 0;
 }
 
-.reflection {
-  max-width: 650px;
-  margin-left: 225px;
-}
-
-.reflection::before {
-  content: "WHAT I TOOK AWAY";
-  display: block;
-  font: 10px var(--mono);
-  letter-spacing: .08em;
-  color: var(--muted);
-  margin-bottom: 20px;
-}
-
-.reflection p {
-  font: 500 24px/1.65 var(--serif);
-  color: #454740;
-}
-
-.visit {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  border-top: 1px solid var(--line);
-  margin-top: 80px;
-  padding-top: 30px;
-}
-
-.visit p {
-  font: 11px var(--mono);
-  color: var(--muted);
-}
-
-.visit a {
-  font-size: 13px;
-  border-bottom: 1px solid var(--ink);
+.kicker {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
   padding-bottom: 5px;
 }
 
-footer {
-  border-top: 1px solid var(--line);
-  padding: 28px 8%;
-  display: flex;
-  justify-content: space-between;
-  font: 10px var(--mono);
-  color: var(--muted);
+.kicker::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-top: 1px;
+  background: #c5c6be;
 }
 
-@media(max-width: 700px) {
-  nav {
-    padding: 0 6%;
+.copy {
+  max-width: 650px;
+  margin-left: 198px;
+  color: #5e6059;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.copy p {
+  margin: 0 0 16px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  margin-top: 30px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.feature {
+  background: var(--bg);
+  padding: 24px;
+  min-height: 190px;
+}
+
+.feature-number {
+  font: 10px var(--mono);
+  color: var(--accent);
+}
+
+.feature h3 {
+  font-size: 19px;
+  font-weight: 500;
+  margin: 22px 0 10px;
+}
+
+.feature p {
+  font-size: 12px;
+  line-height: 1.85;
+  color: var(--muted);
+  margin: 0;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.stack span {
+  background: var(--soft);
+  padding: 7px 10px;
+  font: 10px var(--mono);
+  color: #66685f;
+}
+
+.reflection {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 30px 34px;
+  background: #efefe9;
+}
+
+.reflection p {
+  margin: 0;
+  font: italic clamp(16px, 2.5vw, 24px)/1.5 var(--serif);
+  color: #454740;
+}
+
+.explore {
+  border-bottom: none;
+}
+
+.fragrance {
+  background: linear-gradient(
+    100deg,
+    #0436ff 0%,
+    #2bd7b5 55%,
+    #00f064 100%
+  );
+
+  background-size: 200% 200%;
+  background-position: 0% 50%;
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: framezFlow 3s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+}
+
+@keyframes framezFlow {
+  0% {
+    background-position: 0% 50%;
   }
 
-  main {
-    padding: 65px 7% 80px;
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 20px 0 28px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: var(--muted);
+  font: 10px var(--mono);
+}
+
+@keyframes boxGlitch {
+  0%, 88%, 100% {
+    transform: translate(0, 0);
+    box-shadow:
+      3px 3px 0 #ff00a8,
+      -2px -2px 0 #00dfff;
+    filter: none;
   }
 
-  .hero h1 {
-    letter-spacing: -1px;
+  89% {
+    transform: translate(-2px, 1px) skewX(-3deg);
+    box-shadow:
+      5px 0 #00dfff,
+      -4px 2px #ff00a8;
+    filter: saturate(1.8);
   }
 
-  .project-meta {
-    gap: 25px;
+  91% {
+    transform: translate(2px, -1px) skewX(2deg);
+    box-shadow:
+      -4px 0 #ff00a8,
+      4px -2px #00dfff;
   }
 
-  .section {
-    grid-template-columns: 1fr;
-    gap: 20px;
+  93% {
+    transform: translate(-1px, 0);
+    box-shadow:
+      3px 3px 0 #ff00a8,
+      -2px -2px 0 #00dfff;
+  }
+}
+
+@keyframes glyphJump {
+  0%, 91%, 100% {
+    transform: translate(0, 0) skewX(0);
+    opacity: 1;
   }
 
-  .visit-links{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 25px;
-  }
-  
-  .work-grid {
-    grid-template-columns: 1fr;
+  92% {
+    transform: translate(-3px, 1px) skewX(-18deg);
   }
 
-  .reflection {
-    margin-left: 0;
+  93% {
+    transform: translate(3px, -2px) skewX(14deg);
   }
 
-  .reflection p {
-    font-size: 21px;
+  94% {
+    transform: translate(-2px, 0) skewX(-8deg);
+    opacity: 0.4;
+  }
+
+  95% {
+    transform: translate(2px, 1px);
+    opacity: 1;
+  }
+
+  96% {
+    transform: translate(0);
+  }
+}
+
+@keyframes cyanSplit {
+  0%, 91%, 100% {
+    opacity: 0;
+    transform: translate(0);
+  }
+
+  92% {
+    opacity: 1;
+    transform: translate(-4px, -1px);
+  }
+
+  93% {
+    opacity: 0.9;
+    transform: translate(-2px, 1px);
+  }
+
+  94% {
+    opacity: 0;
+  }
+}
+
+@keyframes magentaSplit {
+  0%, 91%, 100% {
+    opacity: 0;
+    transform: translate(0);
+  }
+
+  92% {
+    opacity: 0.9;
+    transform: translate(4px, 1px);
+  }
+
+  93% {
+    opacity: 1;
+    transform: translate(2px, -1px);
+  }
+
+  94% {
+    opacity: 0;
+  }
+}
+
+.back-label span {
+  display: inline-block;
+  position: relative;
+  animation: glyphJump var(--speed) steps(1, end) infinite;
+  animation-delay: var(--delay);
+  will-change: transform, opacity;
+}
+
+.back-label span::before,
+.back-label span::after {
+  content: attr(data-char);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.back-label span::before {
+  color: #00dfff;
+  animation: cyanSplit var(--speed) steps(1, end) infinite;
+  animation-delay: var(--delay);
+}
+
+.back-label span::after {
+  color: #ff00a8;
+  animation: magentaSplit var(--speed) steps(1, end) infinite;
+  animation-delay: var(--delay);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-label span,
+  .back-label span::before,
+  .back-label span::after {
+    animation: none;
+  }
+}
+
+@media(max-width:700px) {
+  .wrap {
+    width: calc(100% - 36px);
+  }
+
+  .nav {
+    height: 68px;
+  }
+
+  .navlinks {
+    gap: 14px;
+    font-size: 10px;
+  }
+
+  .hero {
+    padding: 28px 0 58px;
   }
 
   .brand-preview {
     min-height: 250px;
   }
 
-  footer {
-    padding: 25px 6%;
-    gap: 15px;
-    flex-wrap: wrap;
+  .section {
+    padding: 48px 0;
+  }
+
+  .section-head {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+.section.overview {
+  border-top: 1px solid var(--line);
+}
+
+  .copy {
+    margin-left: 0;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .feature {
+    min-height: auto;
+  }
+
+  .reflection {
+    padding: 25px;
+  }
+
+  .footer {
+    flex-direction: column;
+  }
+}
+
+@media(max-width:420px) {
+  .navlinks {
+    gap: 10px;
   }
 }
 </style>
@@ -327,55 +649,59 @@ footer {
   </nav>
 </header>
 
-<main>
+<main class="wrap">
 
-<header class="hero">
+  <a class="back" href="../index.html#work">
+  <span class="back-label">← BACK TO SELECTED WORK</span>
+  </a>
+
+  <section class="hero">
   <div class="eyebrow">PROJECT 03 / DIGITAL BRANDING</div>
 
-  <h1>Sugandh<em>wale.</em></h1>
+  <h1>Sugandh<em class="fragrance">wale.</em></h1>
 
-  <p class="hero-description">
+  <p class="lead">
     Bringing a traditional essence brand into the digital space
     through e-commerce, content and visual storytelling.
     A project that brought together technology, branding and
     the art of communicating a product's identity.
   </p>
 
-  <div class="project-meta">
-    <div class="meta-item">
-      <span>Role</span>
-      <p>Media & Tech Intern</p>
-    </div>
-
-    <div class="meta-item">
-      <span>Category</span>
-      <p>E-commerce & Branding</p>
-    </div>
-
-    <div class="meta-item">
-      <span>Platform</span>
-      <p>WordPress · WooCommerce</p>
-    </div>
-
-    <div class="meta-item">
-      <span>Duration</span>
-      <p>July – October 2026</p>
-    </div>
+  <div class="meta">
+    <span class="tag">Media & Tech Intern</span>
+    <span class="tag">E-commerce & Branding</span>
+    <span class="tag">WordPress · WooCommerce</span>
+    <span class="tag">July – October 2026</span>
   </div>
-</header>
-
-<section class="brand-preview">
-  <div class="marathi">सुगंधवाले</div>
-  <h2>Sugandhwale</h2>
-  <p>TRADITION · ESSENCE · IDENTITY</p>
 </section>
 
+<p class="preview-caption">Preview of Sugandhwale Website</p>
+
+<section class="preview">
+  <img
+    src="sugandhwale.png"
+    alt="Sugandhwale website preview"
+  >
+</section>
+
+<div class="actions">
+  <a class="btn primary"
+     href="https://sugandhwale.com/"
+     target="_blank"
+     rel="noopener noreferrer">
+    Visit Sugandhwale ↗
+  </a>
+</div>
+
+<section class="section overview"></section>
+
 <section class="section">
-  <div class="section-label">01 / OVERVIEW</div>
-
-  <div class="section-content">
+  <div class="section-head">
+    <div class="kicker">01 / OVERVIEW</div>
     <h2>A brand, finding its digital space.</h2>
+  </div>
 
+  <div class="copy">
     <p>
       Sugandhwale is an essence brand. During my internship,
       I worked across its digital presence, contributing to
@@ -391,21 +717,21 @@ footer {
 </section>
 
 <section class="section">
-  <div class="section-label">02 / CONTRIBUTIONS</div>
-
-  <div class="section-content">
+  <div class="section-head">
+    <div class="kicker">02 / CONTRIBUTIONS</div>
     <h2>Where I contributed.</h2>
+  </div>
 
+  <div class="copy">
     <p>
       My work brought together different parts of the brand's
       digital presence, from its e-commerce setup to the
       content used to communicate with its audience.
     </p>
 
-    <div class="work-grid">
-
-      <div class="work-item">
-        <div class="work-number">01</div>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-number">01</div>
         <h3>Website development</h3>
         <p>
           Worked on the website using WordPress and
@@ -414,8 +740,8 @@ footer {
         </p>
       </div>
 
-      <div class="work-item">
-        <div class="work-number">02</div>
+      <div class="feature">
+        <div class="feature-number">02</div>
         <h3>Content writing</h3>
         <p>
           Created written content and explored blog ideas
@@ -423,8 +749,8 @@ footer {
         </p>
       </div>
 
-      <div class="work-item">
-        <div class="work-number">03</div>
+      <div class="feature">
+        <div class="feature-number">03</div>
         <h3>Digital branding</h3>
         <p>
           Contributed to visual direction, branding discussions
@@ -432,25 +758,25 @@ footer {
         </p>
       </div>
 
-      <div class="work-item">
-        <div class="work-number">04</div>
+      <div class="feature">
+        <div class="feature-number">04</div>
         <h3>E-commerce experience</h3>
         <p>
           Worked on presenting products and organising the
           online store experience.
         </p>
       </div>
-
     </div>
   </div>
 </section>
 
 <section class="section">
-  <div class="section-label">03 / TOOLS</div>
-
-  <div class="section-content">
+  <div class="section-head">
+    <div class="kicker">03 / TOOLS</div>
     <h2>The tools behind the work.</h2>
+  </div>
 
+  <div class="copy">
     <p>
       A combination of web technologies, content tools
       and digital platforms supported the project.
@@ -468,42 +794,100 @@ footer {
 </section>
 
 <section class="section">
-  <div class="section-label">04 / REFLECTION</div>
+  <div class="section-head">
+    <div class="kicker">04 / REFLECTION</div>
+    <h2>What the experience taught me.</h2>
+  </div>
 
   <div class="reflection">
-    <p>
-      Working on a brand taught me that a website is more
-      than a digital storefront. It is where design,
-      technology and storytelling meet to shape how
-      people experience a brand.
-    </p>
+  <p>
+    Working on a brand taught me that a website is more
+    than a digital storefront. It is where design,
+    technology and storytelling meet to shape how
+    people experience a brand.
+  </p>
+</div>
+
+<section class="section overview"></section>
+
+<section class="section explore">
+  <div class="section-head">
+    <div class="kicker">05 / EXPLORE</div>
+    <h2>Explore the project.</h2>
+  </div>
+
+  <div class="copy">
+    <div class="actions">
+      <a
+        class="btn primary"
+        href="https://sugandhwale.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Visit live website ↗
+      </a>
+
+      <a
+        class="btn"
+        href="https://github.com/AryaTambe/Sugandhwale-website"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View website repository ↗
+      </a>
+    </div>
   </div>
 </section>
 
-<div class="visit">
-  <p>EXPLORE THE PROJECT</p>
-
-  <div class = "visit-links">
-    <a href="https://sugandhwale.com/"
-      target = "_blank"
-      rel = "noopener noreferrer">
-      Visit live website ↗
-    </a>
-
-    <a href="https://github.com/AryaTambe/Sugandhwale-website"
-     target="_blank"
-     rel="noopener noreferrer">
-    View website repository ↗
-    </a>
-  </div>
-</div>
-
 </main>
 
-<footer>
+<footer class="wrap footer">
   <span>© 2026 SUDHANSHU PATIL</span>
   <span>BUILT WITH CURIOSITY.</span>
 </footer>
+
+<script>
+const backButton = document.querySelector(".back");
+
+function randomGradient() {
+  const x = Math.random() * 100;
+  const y = Math.random() * 100;
+  const speed = 2 + Math.random() * 3;
+
+  backButton.style.transitionProperty = "background-position";
+  backButton.style.transitionDuration = `${speed}s`;
+  backButton.style.backgroundPosition = `${x}% ${y}%`;
+
+  setTimeout(randomGradient, 1800 + Math.random() * 2200);
+}
+
+randomGradient();
+
+document.querySelectorAll(".back-label").forEach(label => {
+  const originalText = label.textContent;
+  label.textContent = "";
+
+  [...originalText].forEach(char => {
+    const letter = document.createElement("span");
+    const visibleChar = char === " " ? "\u00A0" : char;
+
+    letter.textContent = visibleChar;
+    letter.setAttribute("data-char", visibleChar);
+
+    letter.style.setProperty(
+      "--speed",
+      `${2 + Math.random() * 4}s`
+    );
+
+    letter.style.setProperty(
+      "--delay",
+      `${-Math.random() * 6}s`
+    );
+
+    label.appendChild(letter);
+  });
+});
+</script>
 
 </body>
 </html>
